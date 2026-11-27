@@ -19,6 +19,19 @@ public:
     // }
     int tabulation(vector<vector<int>>& items, int budget){
 
+
+        // Ismien ek doubt ho sakta hai ki kyun in base case seedhe minimum se divide kar diya
+        // ho skata ho ki maine minimum wali free copies uthai hi na ho??
+        // Ha bilkul ho sakta hai too????
+        // to fir ye wala path max mein aega hi ni
+        // wo wala path jismein minimum ki copies uthayi ho aur fir base case mein ae ho to minimum utha lega 
+        // Han ye zaruri ni hai ki minimum + copies wala path guranteed max answer dega but haan recursion ki madad se sare raaste explore ho aenge
+
+        // Agar base case mein budget >= mini bacha hai: Toh jis path ne minimum item ko skip kiya tha, wo freeCopies miss karne ki wajah se hamesha under-count karega. Uske mukable wo parallel path (jismein baaki saare items same hain, bas minimum item ko pehle hi pick kar liya tha) hamesha bada ya barabar answer dega—isliye max() automatically uss skip wale path ko reject kar dega.
+
+        // Agar base case mein budget < mini bacha hai: Toh budget / mini waise bhi 0 dega, matlab minimum item khareeda hi nahi gaya—chahe pehle pick kiya ho ya na kiya ho.
+
+        
         int mini=INT_MAX;
         int n=items.size();
         vector<int> freeCopies(n,0); // to get the ans in O(1)
