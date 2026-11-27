@@ -48,6 +48,38 @@ public:
 
         return dp[0][budget];
     }
+
+    int spaceOptimized(vector<vector<int>>& items, int budget) {
+        int mini=INT_MAX;
+        int n=items.size();
+        vector<int> freeCopies(n,0); // to get the ans in O(1)
+        
+        for(int i=0;i<n;i++){
+            mini=min(mini,items[i][1]);
+            for(int j=0;j<n;j++){
+                if(i!=j && items[j][0]%items[i][0]==0) freeCopies[i]++;
+            }
+        }
+
+        vector<int> curr(budget+1,0),next(budget+1,0);
+
+        for(int i=0;i<=budget;i++) next[i]=i/mini;
+
+        for(int i=n-1;i>=0;i--){
+            for(int bud=0;bud<=budget;bud++){
+                int pick=0;
+                if(items[i][1]<=bud){
+                    pick=1+freeCopies[i]+next[bud-items[i][1]];
+                }
+                int notPick=next[bud];
+
+                curr[bud]=max(pick,notPick);
+            }
+            next=curr;
+        }
+
+        return next[budget];
+    }
     int maximumSaleItems(vector<vector<int>>& items, int budget) {
         // explore all paths using pick not pick
 
@@ -68,6 +100,7 @@ public:
         // return help(0,budget,n,items,freeCopies,dp,mini);
 
 
-        return tabulation(items,budget);
+        // return tabulation(items,budget);
+        return spaceOptimized(items,budget);
     }
 };
