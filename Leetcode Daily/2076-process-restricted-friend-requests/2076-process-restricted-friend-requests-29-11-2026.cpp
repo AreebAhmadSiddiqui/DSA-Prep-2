@@ -46,6 +46,22 @@ public:
         // ye to classic DSU problem hai
         // agar do bande kisi bhi restriction ko violate karenge to wo ek group ka hissa ni ho sakte
         // agar ni violate karenge to ho sakte hai
+        // jo bhi restricted pairs unmein yahi to hai to ki wo directly aur indirectly same parent pe ni ane chahiye
+        
+        // Quick example
+        // Suppose you have two existing friend groups:
+
+        // Group 0: {0, 1} (parent = 0)
+
+        // Group 2: {2, 3} (parent = 2)
+
+        // Now suppose:
+
+        // Restriction: [3, 1] → resU(3) = 2, resV(1) = 0
+
+        // Request: [0, 2] → uPar = 0, vPar = 2
+
+        // This means that 2 and 0 can never be merged ( so any pair (0,2) or (2,0) in request will not be entertained)
 
 
         vector<bool> ans;
@@ -61,7 +77,7 @@ public:
             // If there are already in the same group so they can be friends
             if(uPar==vPar) ans.push_back(true);
             else{
-                 // you need to check if they are in the restricted pair
+                // you need to check if they are in the restricted pair
                 bool friendPossible=true;
                 for(auto &rest:restrictions){
                     int resU=dsu.findUPar(rest[0]);
