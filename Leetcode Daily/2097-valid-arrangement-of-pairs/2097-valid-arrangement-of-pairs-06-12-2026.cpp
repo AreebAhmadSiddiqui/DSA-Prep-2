@@ -40,6 +40,22 @@ public:
         // the starting point -> yes
         // ansything special ( no incoming edge that is ??? )
 
+
+        // 1. Why both indegree and outdegree are needed (Directed Graphs)
+
+        // since a node can be part of a cycle ( it doesn't say that each node to be visited once it says each edge to be visited once)
+        // A start node does not necessarily have indegree == 0. It can be part of a cycle and get visited multiple times.
+
+        // Consider the path 1 -> 2 -> 1 -> 3:
+
+        // Node 1 (the start): outdegree = 2, indegree = 1
+
+        // Node 2: outdegree = 1, indegree = 1
+
+        // Node 3 (the end): outdegree = 0, indegree = 1
+
+        // If you only track indegree, you won't find any node with 0. If you only track outdegree, you can't tell whether node 1's two outgoing edges are balanced by two incoming edges (a normal cycle node) or just one (the start node). You need the difference (outdegree - indegree == 1).
+
         // Since in this we want a specifi pathor specific ordering to be followed so we can convert this into a directed graph
 
         unordered_map<int,vector<int>> adj;
