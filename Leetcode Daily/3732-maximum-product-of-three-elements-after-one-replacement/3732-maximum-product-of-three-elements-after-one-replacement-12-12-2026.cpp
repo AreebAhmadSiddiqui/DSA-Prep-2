@@ -17,8 +17,8 @@ public:
 
         // so two cases
 
-        // i)  p*q > 0 -> replace 3rd with 10^5
-        // ii) p*q < 0 -> replace 3rd with -10^5
+        // i)  p*q > 0 -> replace 3rd with 10^5  ( only possible when both positive/negative)
+        // ii) p*q < 0 -> replace 3rd with -10^5 ( only possible if one negative)
 
         // so if we think properly, we dont care about p and q ( we just want two max values irrespective of the sign )
 
