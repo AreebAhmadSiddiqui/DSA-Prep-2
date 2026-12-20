@@ -51,7 +51,7 @@ public:
         stack<int> st;
 
         for (int i = 0; i < n; i++) {
-            while (!st.empty() && nums[i] >= nums[st.top()]) { // '>=' instead of '<='
+            while (!st.empty() && nums[i] >= nums[st.top()]) { 
                 st.pop();
             }
             if (!st.empty()) left[i] = st.top();
@@ -64,7 +64,7 @@ public:
         stack<int> st;
 
         for (int i = n - 1; i >= 0; i--) {
-            while (!st.empty() && nums[i] > nums[st.top()]) { // '>' instead of '<'
+            while (!st.empty() && nums[i] > nums[st.top()]) { 
                 st.pop();
             }
             if (!st.empty()) right[i] = st.top();
