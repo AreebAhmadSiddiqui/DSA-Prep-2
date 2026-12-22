@@ -20,8 +20,8 @@ public:
 
         int i=0;
         int removalsNeeded=0;
-        while(cntDistEle>k){
-           if(freqMap[i]!=0){ 
+        while(cntDistEle>k && i<26){
+           if(freqMap[i]!=0){ // skip zeros ( or char which are not there in the word)
             removalsNeeded+=freqMap[i];
             cntDistEle--;
            }
